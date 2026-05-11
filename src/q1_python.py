@@ -13,7 +13,14 @@
 #   - Round the result to 2 decimal places before returning
 
 def convertTemp(value, unit):
-    # Add your code here
+    if unit == "C":
+        result = (value * 9 /5) + 32 #Celsius to Fahrenheit
+    elif unit == "F":
+        result = (value - 32) * 5 / 9 #Fahrenheit to Celsius
+    else:
+        return -1 #invalid unit
+
+    return round(result, 2)
     pass
 
 
@@ -25,3 +32,7 @@ def convertTemp(value, unit):
 #   convertTemp("invalid","X")→ Expected: -1
 
 # Add your code here
+print(convertTemp(100, "C"))      
+print(convertTemp(32, "F"))      
+print(convertTemp(37, "C"))        
+print(convertTemp("invalid", "X"))
